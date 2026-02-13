@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Murder - MOTD</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&family=Creepster&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0a0a0f;
+            color: #e0e0e0;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* ========== ANIMATION FOND ========== */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-animation .blood-drop {
+            position: absolute;
+            width: 3px;
+            background: linear-gradient(to bottom, transparent, #8b0000);
+            animation: drip linear infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes drip {
+            0% { transform: translateY(-100px); opacity: 0; }
+            10% { opacity: 0.3; }
+            100% { transform: translateY(110vh); opacity: 0; }
+        }
+
+        .fog {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 200%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, rgba(139,0,0,0.03) 0%, transparent 70%);
+            animation: fogMove 15s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        @keyframes fogMove {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(-30%); }
+        }
+
+        /* ========== CONTAINER PRINCIPAL ========== */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* ========== HEADER ========== */
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #8b0000, transparent);
+        }
+
+        .server-title {
+            font-family: 'Creepster', cursive;
+            font-size: 4rem;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(139,0,0,0.8), 0 0 60px rgba(139,0,0,0.4);
+            letter-spacing: 5px;
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { text-shadow: 0 0 20px rgba(139,0,0,0.8), 0 0 60px rgba(139,0,0,0.4); }
+            50% { text-shadow: 0 0 30px rgba(139,0,0,1), 0 0 80px rgba(139,0,0,0.6), 0 0 120px rgba(139,0,0,0.3); }
+        }
+
+        .server-subtitle {
+            font-size: 1rem;
+            color: #666;
+            margin-top: 10px;
+            font-weight: 300;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+        }
+
+        .knife-icon {
+            font-size: 3rem;
+            margin: 15px 0;
+            animation: knifeSway 2s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes knifeSway {
+            0%, 100% { transform: rotate(-10deg); }
+            50% { transform: rotate(10deg); }
+        }
+
+        /* ========== STATS BAR ========== */
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 15px 25px;
+            background: rgba(139,0,0,0.1);
+            border: 1px solid rgba(139,0,0,0.2);
+            border-radius: 12px;
+            min-width: 120px;
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            background: rgba(139,0,0,0.2);
+            border-color: rgba(139,0,0,0.5);
+            transform: translateY(-3px);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #c0392b;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 5px;
+        }
+
+        /* ========== NAVIGATION TABS ========== */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            margin: 30px 0 0;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 28px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-bottom: none;
+            border-radius: 12px 12px 0 0;
+            color: #888;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .tab-btn:hover {
+            color: #c0392b;
+            background: rgba(139,0,0,0.1);
+        }
+
+        .tab-btn.active {
+            color: #fff;
+            background: rgba(139,0,0,0.15);
+            border-color: rgba(139,0,0,0.3);
+            box-shadow: 0 -3px 15px rgba(139,0,0,0.2);
+        }
+
+        /* ========== CONTENU TABS ========== */
+        .tab-content {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 0 0 16px 16px;
+            padding: 35px;
+            min-height: 300px;
+            backdrop-filter: blur(10px);
+        }
+
+        .tab-pane {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ========== SECTION BIENVENUE ========== */
+        .welcome-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #bbb;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .welcome-text strong {
+            color: #c0392b;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .feature-card {
+            background: rgba(139,0,0,0.05);
+            border: 1px solid rgba(139,0,0,0.1);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(139,0,0,0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .feature-card:hover::before {
+            left: 100%;
+        }
+
+        .feature-card:hover {
+            border-color: rgba(139,0,0,0.4);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(139,0,0,0.15);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+        }
+
+        .feature-title {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .feature-desc {
+            font-size: 0.8rem;
+            color: #888;
+            line-height: 1.5;
+        }
+
+        /* ========== SECTION RÈGLES ========== */
+        .rules-list {
+            list-style: none;
+            counter-reset: rules;
+        }
+
+        .rules-list li {
+            counter-increment: rules;
+            padding: 18px 20px 18px 65px;
+            margin-bottom: 12px;
+            background: rgba(255,255,255,0.02);
+            border-left: 3px solid rgba(139,0,0,0.4);
+            border-radius: 0 10px 10px 0;
+            position: relative;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .rules-list li::before {
+            content: counter(rules, decimal-leading-zero);
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: #8b0000;
+            opacity: 0.6;
+        }
+
+        .rules-list li:hover {
+            background: rgba(139,0,0,0.08);
+            border-left-color: #c0392b;
+            transform: translateX(5px);
+        }
+
+        .rules-list li .rule-important {
+            color: #c0392b;
+            font-weight: 700;
+        }
+
+        .rules-category {
+            font-family: 'Creepster', cursive;
+            font-size: 1.5rem;
+            color: #c0392b;
+            margin: 30px 0 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(139,0,0,0.2);
+        }
+
+        .rules-category:first-child {
+            margin-top: 0;
+        }
+
+        /* ========== SECTION RÔLES ========== */
+        .roles-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .role-card {
+            background: linear-gradient(145deg, rgba(20,20,30,0.8), rgba(10,10,15,0.9));
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .role-card.murderer {
+            border-color: rgba(139,0,0,0.3);
+        }
+
+        .role-card.bystander {
+            border-color: rgba(52,152,219,0.3);
+        }
+
+        .role-card.hero {
+            border-color: rgba(241,196,15,0.3);
+        }
+
+        .role-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .role-card.murderer:hover {
+            box-shadow: 0 15px 40px rgba(139,0,0,0.3);
+            border-color: rgba(139,0,0,0.6);
+        }
+
+        .role-card.bystander:hover {
+            box-shadow: 0 15px 40px rgba(52,152,219,0.2);
+            border-color: rgba(52,152,219,0.5);
+        }
+
+        .role-card.hero:hover {
+            box-shadow: 0 15px 40px rgba(241,196,15,0.2);
+            border-color: rgba(241,196,15,0.5);
+        }
+
+        .role-emoji {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .role-name {
+            font-family: 'Creepster', cursive;
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+        }
+
+        .role-card.murderer .role-name { color: #e74c3c; }
+        .role-card.bystander .role-name { color: #3498db; }
+        .role-card.hero .role-name { color: #f1c40f; }
+
+        .role-desc {
+            font-size: 0.85rem;
+            color: #999;
+            line-height: 1.7;
+        }
+
+        .role-abilities {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .ability-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            margin: 3px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .role-card.murderer .ability-tag {
+            background: rgba(139,0,0,0.2);
+            color: #e74c3c;
+            border: 1px solid rgba(139,0,0,0.3);
+        }
+
+        .role-card.bystander .ability-tag {
+            background: rgba(52,152,219,0.1);
+            color: #3498db;
+            border: 1px solid rgba(52,152,219,0.2);
+        }
+
+        .role-card.hero .ability-tag {
+            background: rgba(241,196,15,0.1);
+            color: #f1c40f;
+            border: 1px solid rgba(241,196,15,0.2);
+        }
+
+        /* ========== SECTION STAFF ========== */
+        .staff-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .staff-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .staff-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(139,0,0,0.3);
+        }
+
+        .staff-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            margin: 0 auto 12px;
+            background: linear-gradient(135deg, #8b0000, #c0392b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            border: 2px solid rgba(139,0,0,0.5);
+        }
+
+        .staff-name {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #fff;
+        }
+
+        .staff-role {
+            font-size: 0.75rem;
+            color: #c0392b;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 5px;
+        }
+
+        /* ========== SECTION LINKS ========== */
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .link-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 20px;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 12px;
+            text-decoration: none;
+            color: #ccc;
+            transition: all 0.3s ease;
+        }
+
+        .link-card:hover {
+            transform: translateY(-3px);
+            background: rgba(139,0,0,0.1);
+            border-color: rgba(139,0,0,0.3);
+            color: #fff;
+        }
+
+        .link-icon {
+            font-size: 1.8rem;
+        }
+
+        .link-info .link-title {
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .link-info .link-desc {
+            font-size: 0.7rem;
+            color: #666;
+        }
+
+        /* ========== BOUTON JOUER ========== */
+        .play-section {
+            text-align: center;
+            margin: 40px 0 20px;
+        }
+
+        .play-btn {
+            display: inline-block;
+            padding: 16px 60px;
+            background: linear-gradient(135deg, #8b0000, #c0392b);
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(139,0,0,0.4);
+        }
+
+        .play-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .play-btn:hover::before {
+            left: 100%;
+        }
+
+        .play-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px rgba(139,0,0,0.6);
+        }
+
+        .play-btn:active {
+            transform: translateY(0);
+        }
+
+        /* ========== WARNING BANNER ========== */
+        .warning-banner {
+            background: linear-gradient(90deg, rgba(139,0,0,0.15), rgba(139,0,0,0.05));
+            border: 1px solid rgba(139,0,0,0.2);
+            border-radius: 10px;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 20px 0;
+            font-size: 0.85rem;
+            color: #c0392b;
+        }
+
+        .warning-banner .warn-icon {
+            font-size: 1.5rem;
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            text-align: center;
+            padding: 30px 0;
+            color: #333;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 600px) {
+            .server-title {
+                font-size: 2.5rem;
+            }
+
+            .tab-btn {
+                padding: 10px 16px;
+                font-size: 0.75rem;
+            }
+
+            .tab-content {
+                padding: 20px;
+            }
+
+            .stats-bar {
+                gap: 15px;
+            }
+
+            .roles-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ========== SCROLLBAR ========== */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0a0a0f;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #8b0000;
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #c0392b;
+        }
+
+        /* ========== PULSE ANIMATION ========== */
+        .pulse {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Animation -->
+    <div class="bg-animation" id="bgAnimation"></div>
+    <div class="fog"></div>
+
+    <div class="container">
+
+        <!-- ==================== HEADER ==================== -->
+        <header class="header">
+            <div class="knife-icon">🔪</div>
+            <h1 class="server-title">MURDER</h1>
+            <p class="server-subtitle">Personne n'est en sécurité</p>
+        </header>
+
+        <!-- ==================== STATS ==================== -->
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-number" id="playerCount">24</div>
+                <div class="stat-label">Joueurs</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">128</div>
+                <div class="stat-label">Tick Rate</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">10+</div>
+                <div class="stat-label">Maps</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">En ligne</div>
+            </div>
+        </div>
+
+        <!-- ==================== TABS ==================== -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="welcome">🏠 Accueil</button>
+            <button class="tab-btn" data-tab="rules">📜 Règles</button>
+            <button class="tab-btn" data-tab="roles">🎭 Rôles</button>
+            <button class="tab-btn" data-tab="staff">👥 Staff</button>
+            <button class="tab-btn" data-tab="links">🔗 Liens</button>
+        </div>
+
+        <!-- ==================== CONTENU ==================== -->
+        <div class="tab-content">
+
+            <!-- TAB: ACCUEIL -->
+            <div class="tab-pane active" id="welcome">
+                <p class="welcome-text">
+                    Bienvenue sur <strong>MURDER</strong>, le serveur Garry's Mod où chaque partie est un jeu de survie. 
+                    Un meurtrier se cache parmi vous... <strong>Saurez-vous le démasquer avant qu'il ne soit trop tard ?</strong>
+                </p>
+
+                <div class="warning-banner">
+                    <span class="warn-icon">⚠️</span>
+                    <span>En jouant sur ce serveur, vous acceptez de respecter l'ensemble des règles. Tout manquement sera sanctionné.</span>
+                </div>
+
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🗺️</div>
+                        <div class="feature-title">Maps Variées</div>
+                        <div class="feature-desc">Une rotation de maps régulière pour ne jamais s'ennuyer</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <div class="feature-title">Anti-Lag</div>
+                        <div class="feature-desc">Serveur optimisé pour des performances maximales</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🛡️</div>
+                        <div class="feature-title">Anti-Cheat</div>
+                        <div class="feature-desc">Système anti-triche avancé pour un jeu fair-play</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎨</div>
+                        <div class="feature-title">Skins & Modèles</div>
+                        <div class="feature-desc">Des modèles de personnages uniques à débloquer</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🏆</div>
+                        <div class="feature-title">Classement</div>
+                        <div class="feature-desc">Système de points et de classement entre joueurs</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎵</div>
+                        <div class="feature-title">Ambiance Sonore</div>
+                        <div class="feature-desc">Musiques et sons immersifs pour plus de frissons</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: RÈGLES -->
+            <div class="tab-pane" id="rules">
+
+                <h3 class="rules-category">⚖️ Règles Générales</h3>
+                <ul class="rules-list">
+                    <li>Le <span class="rule-important">respect</span> envers tous les joueurs et le staff est obligatoire.</li>
+                    <li>Le <span class="rule-important">spam</span> vocal et textuel est interdit (micspam, chatspam).</li>
+                    <li>Les propos <span class="rule-important">racistes, discriminatoires ou haineux</span> sont strictement interdits.</li>
+                    <li>Le <span class="rule-important">cheat / hack</span> sous toutes ses formes entraîne un ban permanent.</li>
+                    <li>L'utilisation de <span class="rule-important">bugs ou exploits</span> est interdite. Signalez-les au staff.</li>
+                    <li>La publicité pour d'autres serveurs est <span class="rule-important">interdite</span>.</li>
+                    <li>Le <span class="rule-important">ghosting</span> (donner des infos aux vivants en étant mort) est interdit.</li>
+                </ul>
+
+                <h3 class="rules-category">🔪 Règles de Jeu</h3>
+                <ul class="rules-list">
+                    <li>Le <span class="rule-important">RDM</span> (Random Death Match) est interdit — ne tuez pas sans raison valable.</li>
+                    <li>Les <span class="rule-important">innocents</span> ne doivent pas s'entre-tuer sans preuve concrète.</li>
+                    <li>Le <span class="rule-important">meurtrier</span> doit jouer son rôle correctement et ne pas se révéler volontairement.</li>
+                    <li>Le <span class="rule-important">camping excessif</span> dans un spot est interdit (max 1 minute au même endroit).</li>
+                    <li>Ne <span class="rule-important">delay pas la partie</span> — jouez activement votre rôle.</li>
+                    <li>Le <span class="rule-important">teaming</span> entre murderer et bystander est interdit.</li>
+                    <li>Ramassez le <span class="rule-important">pistolet</span> uniquement si vous comptez l'utiliser à bon escient.</li>
+                </ul>
+
+                <h3 class="rules-category">🎙️ Règles Vocales</h3>
+                <ul class="rules-list">
+                    <li>Pas de musique, de bruits forts ou de <span class="rule-important">soundboard</span> dans le chat vocal.</li>
+                    <li>Parlez <span class="rule-important">français</span> dans le chat vocal principal.</li>
+                    <li>Les <span class="rule-important">changeurs de voix</span> (voice changers) abusifs sont interdits.</li>
+                </ul>
+
+                <div class="warning-banner" style="margin-top: 25px;">
+                    <span class="warn-icon">🚨</span>
+                    <span>Les sanctions vont de l'avertissement au ban permanent selon la gravité. Le staff a toujours le dernier mot.</span>
+                </div>
+            </div>
+
+            <!-- TAB: RÔLES -->
+            <div class="tab-pane" id="roles">
+                <div class="roles-container">
+
+                    <div class="role-card murderer">
+                        <span class="role-emoji">🔪</span>
+                        <h3 class="role-name">Meurtrier</h3>
+                        <p class="role-desc">
+                            Votre mission : éliminer tous les innocents sans vous faire repérer. 
+                            Utilisez la ruse, la discrétion et votre couteau pour accomplir votre sombre dessein.
+                        </p>
+                        <div class="role-abilities">
+                            <span class="ability-tag">Couteau</span>
+                            <span class="ability-tag">Discrétion</span>
+                            <span class="ability-tag">1 par manche</span>
+                        </div>
+                    </div>
+
+                    <div class="role-card bystander">
+                        <span class="role-emoji">👤</span>
+                        <h3 class="role-name">Innocent</h3>
+                        <p class="role-desc">
+                            Survivez ! Collectez des indices, restez en groupe et identifiez le meurtrier. 
+                            Ramassez le pistolet pour devenir le héros et défendre les autres.
+                        </p>
+                        <div class="role-abilities">
+                            <span class="ability-tag">Collecte d'indices</span>
+                            <span class="ability-tag">Survie</span>
+                            <span class="ability-tag">Majorité</span>
+                        </div>
+                    </div>
+
+                    <div class="role-card hero">
+                        <span class="role-emoji">🔫</span>
+                        <h3 class="role-name">Héros</h3>
+                        <p class="role-desc">
+                            Vous détenez l'arme à feu ! C'est à vous d'identifier et d'abattre le meurtrier. 
+                            Attention : tuer un innocent vous coûtera la vie.
+                        </p>
+                        <div class="role-abilities">
+                            <span class="ability-tag">Pistolet</span>
+                            <span class="ability-tag">Justice</span>
+                            <span class="ability-tag">Responsabilité</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- TAB: STAFF -->
+            <div class="tab-pane" id="staff">
+                <p class="welcome-text" style="margin-bottom: 25px;">
+                    Notre équipe est là pour vous garantir une <strong>expérience de jeu agréable</strong>. 
+                    N'hésitez pas à les contacter en cas de problème !
+                </p>
+
+                <div class="staff-grid">
+                    <div class="staff-card">
+                        <div class="staff-avatar">👑</div>
+                        <div class="staff-name">NomDuFondateur</div>
+                        <div class="staff-role">Fondateur</div>
+                    </div>
+                    <div class="staff-card">
+                        <div class="staff-avatar">⚔️</div>
+                        <div class="staff-name">NomAdmin1</div>
+                        <div class="staff-role">Admin</div>
+                    </div>
+                    <div class="staff-card">
+                        <div class="staff-avatar">🛡️</div>
+                        <div class="staff-name">NomAdmin2</div>
+                        <div class="staff-role">Admin</div>
+                    </div>
+                    <div class="staff-card">
+                        <div class="staff-avatar">⭐</div>
+                        <div class="staff-name">NomModo1</div>
+                        <div class="staff-role">Modérateur</div>
+                    </div>
+                    <div class="staff-card">
+                        <div class="staff-avatar">⭐</div>
+                        <div class="staff-name">NomModo2</div>
+                        <div class="staff-role">Modérateur</div>
+                    </div>
+                    <div class="staff-card">
+                        <div class="staff-avatar">🔧</div>
+                        <div class="staff-name">NomDev</div>
+                        <div class="staff-role">Développeur</div>
+                    </div>
+                </div>
+
+                <div class="warning-banner" style="margin-top: 25px;">
+                    <span class="warn-icon">📩</span>
+                    <span>Pour postuler en tant que staff, rendez-vous sur notre Discord et consultez le salon #candidatures.</span>
+                </div>
+            </div>
+
+            <!-- TAB: LIENS -->
+            <div class="tab-pane" id="links">
+                <p class="welcome-text" style="margin-bottom: 25px;">
+                    Rejoignez notre <strong>communauté</strong> et restez informé de toutes les nouveautés !
+                </p>
+
+                <div class="links-grid">
+                    <a href="https://discord.gg/VOTRE-LIEN" target="_blank" class="link-card">
+                        <span class="link-icon">💬</span>
+                        <div class="link-info">
+                            <div class="link-title">Discord</div>
+                            <div class="link-desc">Rejoins la communauté</div>
+                        </div>
+                    </a>
+                    <a href="#" class="link-card">
+                        <span class="link-icon">🌐</span>
+                        <div class="link-info">
+                            <div class="link-title">Site Web</div>
+                            <div class="link-desc">Notre site officiel</div>
+                        </div>
+                    </a>
+                    <a href="#" class="link-card">
+                        <span class="link-icon">🎥</span>
+                        <div class="link-info">
+                            <div class="link-title">YouTube</div>
+                            <div class="link-desc">Vidéos & clips</div>
+                        </div>
+                    </a>
+                    <a href="#" class="link-card">
+                        <span class="link-icon">🐦</span>
+                        <div class="link-info">
+                            <div class="link-title">Twitter / X</div>
+                            <div class="link-desc">News & annonces</div>
+                        </div>
+                    </a>
+                    <a href="#" class="link-card">
+                        <span class="link-icon">💰</span>
+                        <div class="link-info">
+                            <div class="link-title">Boutique</div>
+                            <div class="link-desc">Grades & avantages</div>
+                        </div>
+                    </a>
+                    <a href="steam://connect/IP:PORT" class="link-card">
+                        <span class="link-icon">🎮</span>
+                        <div class="link-info">
+                            <div class="link-title">Connexion Rapide</div>
+                            <div class="link-desc">Rejoindre le serveur</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ==================== BOUTON JOUER ==================== -->
+        <div class="play-section">
+            <button class="play-btn" onclick="closeMOTD()">
+                🔪 JOUER MAINTENANT
+            </button>
+        </div>
+
+        <!-- ==================== FOOTER ==================== -->
+        <div class="footer">
+            Murder Server © 2025 — Tous droits réservés
+        </div>
+
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // ===== SYSTÈME DE TABS =====
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Retirer tous les actifs
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+
+                // Activer le bon tab
+                btn.classList.add('active');
+                const tabId = btn.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // ===== ANIMATION GOUTTES DE SANG =====
+        function createBloodDrops() {
+            const container = document.getElementById('bgAnimation');
+            const dropCount = 20;
+
+            for (let i = 0; i < dropCount; i++) {
+                const drop = document.createElement('div');
+                drop.classList.add('blood-drop');
+                drop.style.left = Math.random() * 100 + '%';
+                drop.style.height = Math.random() * 80 + 40 + 'px';
+                drop.style.animationDuration = Math.random() * 5 + 4 + 's';
+                drop.style.animationDelay = Math.random() * 8 + 's';
+                container.appendChild(drop);
+            }
+        }
+        createBloodDrops();
+
+        // ===== FERMER LE MOTD (Garry's Mod) =====
+        function closeMOTD() {
+            // Appel console Garry's Mod pour fermer le MOTD
+            try {
+                console.log("Closing MOTD...");
+                // Décommentez la ligne appropriée selon votre setup :
+                // gmod.getPanel().call("CloseMOTD");
+                // gui.CloseDermaMenus();
+            } catch (e) {
+                console.log("Pas dans Garry's Mod - simulation de fermeture");
+                document.body.style.transition = 'opacity 0.5s';
+                document.body.style.opacity = '0';
+                setTimeout(() => {
+                    document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;font-family:Poppins;color:#8b0000;font-size:2rem;">Bon jeu ! 🔪</div>';
+                    document.body.style.opacity = '1';
+                }, 500);
+            }
+        }
+
+        // ===== COMPTEUR ANIMÉ =====
+        function animateCounter(element, target) {
+            let current = 0;
+            const increment = target / 30;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    clearInterval(timer);
+                    current = target;
+                }
+                element.textContent = Math.floor(current);
+            }, 50);
+        }
+
+        // Observer pour animer les compteurs au scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const number = entry.target.querySelector('.stat-number');
+                    const value = parseInt(number.textContent);
+                    if (!isNaN(value)) {
+                        animateCounter(number, value);
+                    }
+                    observer.unobserve(entry.target);
+                }
+            });
+        });
+
+        document.querySelectorAll('.stat-item').forEach(item => observer.observe(item));
+    </script>
+
+</body>
+</html>
